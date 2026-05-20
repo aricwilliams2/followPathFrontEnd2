@@ -1,0 +1,21 @@
+# Frontend — connect repo at https://app.netlify.com (settings match this file).
+[build]
+  base = "apps/web"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Proxy API calls to Render backend in production.
+[[redirects]]
+  from = "/api/*"
+  to = "https://followpath.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# React Router client-side routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
